@@ -10,10 +10,10 @@ export const FOES = {
 // 速度 = speed0 + speedGrow * t、出現数/秒 = rate0 + rateGrow * t
 export const DIFFICULTIES = [
   { id: 'easy', label: 'EASY', speed0: 45, speedGrow: 0.3, rate0: 0.6, rateGrow: 0.01, targetSec: 150 },
-  { id: 'normal', label: 'NORMAL', speed0: 55, speedGrow: 0.4, rate0: 0.8, rateGrow: 0.013, targetSec: 120 },
-  { id: 'hard', label: 'HARD', speed0: 70, speedGrow: 0.5, rate0: 1.0, rateGrow: 0.016, targetSec: 90 },
-  { id: 'super', label: 'SUPER', speed0: 85, speedGrow: 0.6, rate0: 1.2, rateGrow: 0.018, targetSec: 75 },
-  { id: 'hell', label: 'HELL', speed0: 100, speedGrow: 0.7, rate0: 1.4, rateGrow: 0.02, targetSec: 65 },
+  { id: 'normal', label: 'NORMAL', speed0: 55, speedGrow: 0.4, rate0: 0.7, rateGrow: 0.011, targetSec: 120 },
+  { id: 'hard', label: 'HARD', speed0: 70, speedGrow: 0.5, rate0: 0.85, rateGrow: 0.0145, targetSec: 90 },
+  { id: 'super', label: 'SUPER', speed0: 85, speedGrow: 0.6, rate0: 1.0, rateGrow: 0.0155, targetSec: 75 },
+  { id: 'hell', label: 'HELL', speed0: 100, speedGrow: 0.7, rate0: 1.1, rateGrow: 0.0165, targetSec: 65 },
 ];
 
 export const SHORT_SIDE = 400;
