@@ -65,8 +65,18 @@ h1, h2, .result-score, #new-record {
   paint-order: stroke fill;
 }
 
+/* ロゴと題名。両方が横幅に収まる大きさにする（合わせて約8.7文字分） */
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.2em;
+  font-size: min(72px, 11.5vmin, calc((100vw - 52px) / 8.7));
+}
+
+.logo { width: auto; height: 2.1em; flex: none; }
+
 h1 {
-  font-size: clamp(38px, 11.5vmin, 76px);
+  font-size: 1em;
   line-height: 1.2;
   white-space: nowrap;
   transform: rotate(-4deg);
@@ -259,7 +269,7 @@ h3 { margin: 0 0 6px; font-size: 17px; text-align: left; }
 /* 小さなスマホの縦持ち。右上の設定ボタンと題名が重ならないようにする */
 @media (max-height: 680px) and (orientation: portrait) {
   #title-screen { padding-top: calc(68px + env(safe-area-inset-top)); }
-  #hero { width: 76px; }
+  #hero { width: 58px; }
   .hint { font-size: 15px; }
   .difficulties { gap: 9px; }
   .difficulties .btn { min-height: 44px; padding-block: 4px; }
@@ -269,7 +279,7 @@ h3 { margin: 0 0 6px; font-size: 17px; text-align: left; }
 @media (max-height: 480px) {
   .screen { gap: 8px; }
   #title-screen { flex-direction: row; gap: 28px; }
-  #title-screen h1 { font-size: 38px; }
+  .title-row { font-size: 36px; }
   #hero { width: 96px; }
   .hint { font-size: 14px; }
   #settings-screen { padding-block: 8px 12px; }
@@ -285,9 +295,9 @@ h3 { margin: 0 0 6px; font-size: 17px; text-align: left; }
   #new-record { font-size: 26px; }
 }
 
-@media (max-height: 480px) and (max-width: 640px) {
+@media (max-height: 480px) and (max-width: 760px) {
   #title-screen { gap: 16px; padding-right: calc(100px + env(safe-area-inset-right)); }
-  #title-screen h1 { font-size: 30px; }
+  .title-row { font-size: 26px; }
   .difficulties { grid-template-columns: 1fr; gap: 9px; width: 210px; }
   .difficulties .btn { min-height: 44px; }
 }

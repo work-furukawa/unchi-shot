@@ -38,7 +38,8 @@
 依頼者が案1を選択。[決定] すぐ開けることと、見本の見た目をそのまま使えることが理由。
 
 - HTML、CSS、JavaScript（ES modules）のみ。実行時も開発時も外部依存なし、ビルドなし。[裁量]
-- 絵はCanvas、音はWeb Audio APIで生成。画像・音声・Webフォントは使わない。[提案]
+- 絵はCanvas、音はWeb Audio APIで生成。ロゴ以外の画像・音声・Webフォントは使わない。[提案]
+- タイトルの左に「@艦長」のロゴ（`assets/kancho-logo.svg`）を表示する。依頼者の線画ロゴに、ゲームの色と、どの背景でも読めるための白い縁を付けたもの。[決定]
 - GitHub Pagesにそのまま置けるよう、参照はすべて相対パス。公開作業は今回の範囲外で、別途依頼を受けて行う。[裁量]
 - ES modulesは `file://` では動かないため、開発時は簡易サーバーを使う。手順をREADMEに書く。[裁量]
 - 対象は最近のChrome、Safari、Edge、Firefox、およびiOS SafariとAndroid Chrome。[裁量]
