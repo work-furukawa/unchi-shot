@@ -34,8 +34,16 @@ export function createStore(backend) {
     return Math.max(parseScore(memory.get(key)), parseScore(readSaved(key)));
   };
 
+  const choiceKey = kind => `unchi-shot:${kind}`;
+
   return {
     getBest,
+    // 着せ替えの選択。ids にない値が保存されていたら先頭を使う
+    getChoice(kind, ids) {
+      const id = memory.get(choiceKey(kind)) ?? readSaved(choiceKey(kind));
+      return ids.includes(id) ? id : ids[0];
+    },
+    setChoice: (kind, id) => write(choiceKey(kind), id),
     submit(id, score) {
       if (score <= getBest(id)) return false;
       write(bestKey(id), String(score));

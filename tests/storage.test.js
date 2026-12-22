@@ -40,3 +40,16 @@ test('別のタブが出した、より高い記録を上書きしない', () =>
   assert.equal(a.getBest('easy'), 100);
   assert.equal(createStore(shared).getBest('easy'), 100);
 });
+test('選んだ着せ替えを保存し、不正な値なら最初のものを使う', () => {
+  const b = fake({ 'unchi-shot:turret': 'nazo' });
+  const ids = ['classic', 'ufo'];
+  assert.equal(createStore(b).getChoice('turret', ids), 'classic');
+  createStore(b).setChoice('turret', 'ufo');
+  assert.equal(createStore(b).getChoice('turret', ids), 'ufo');
+  assert.equal(createStore(b).getChoice('background', ['comic']), 'comic');
+});
+test('保存できない環境でも、選んだ着せ替えを閉じるまで使える', () => {
+  const s = createStore(null);
+  s.setChoice('turret', 'ufo');
+  assert.equal(s.getChoice('turret', ['classic', 'ufo']), 'ufo');
+});

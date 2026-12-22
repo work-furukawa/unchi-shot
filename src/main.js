@@ -7,6 +7,8 @@ import { createStore } from './storage.js';
 import { createEffects, applyEvents, updateEffects } from './effects.js';
 import { createRenderer } from './renderer.js';
 import { drawPoop } from './sprites.js';
+import { BACKGROUNDS } from './backgrounds.js';
+import { TURRETS } from './turrets.js';
 import { createAudio } from './audio.js';
 import { attachInput } from './input.js';
 
@@ -18,7 +20,7 @@ const stage = $('stage');
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const store = createStore(openLocalStorage());
 const audio = createAudio(window.AudioContext ?? window.webkitAudioContext);
-const renderer = createRenderer(stage);
+const renderer = createRenderer(stage, currentSkin());
 
 let view = null;
 let game = null;
@@ -38,6 +40,13 @@ function openLocalStorage() {
   }
 }
 
+function currentSkin() {
+  return {
+    background: BACKGROUNDS[store.getChoice('background', Object.keys(BACKGROUNDS))],
+    turret: TURRETS[store.getChoice('turret', Object.keys(TURRETS))],
+  };
+}
+
 function newEffects() {
   return createEffects({ rng: Math.random, reducedMotion: motion.matches });
 }
@@ -48,9 +57,10 @@ function show(next) {
   screen = next;
   document.body.dataset.screen = next;
   $('title-screen').hidden = next !== 'title';
+  $('settings-screen').hidden = next !== 'settings';
   $('pause-screen').hidden = next !== 'paused';
   $('result-screen').hidden = next !== 'result';
-  $('hud').hidden = next === 'title' || next === 'result';
+  $('hud').hidden = next !== 'playing' && next !== 'paused';
   $('pause').hidden = next !== 'playing';
   $('countdown').hidden = next !== 'playing' || !$('countdown').textContent;
   // 隠れたボタンにフォーカスが残ると、プレイ中のSpaceやEnterで押されてしまう
@@ -166,6 +176,63 @@ function applySound() {
   }
 }
 
+// ---- 設定 ----
+
+const TILE_W = 330;
+const TILE_H = 160;
+
+function buildChoices(hostId, kind, items, paint) {
+  for (const [id, item] of Object.entries(items)) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'tile';
+    const preview = document.createElement('canvas');
+    preview.width = TILE_W;
+    preview.height = TILE_H;
+    const ctx = preview.getContext('2d');
+    ctx.translate(TILE_W / 2, TILE_H / 2);
+    paint(ctx, item);
+    const name = document.createElement('span');
+    name.textContent = item.name;
+    button.append(preview, name);
+    button.addEventListener('click', () => {
+      store.setChoice(kind, id);
+      renderer.setSkin(currentSkin());
+      markChoices(hostId, kind, items);
+    });
+    $(hostId).append(button);
+  }
+  markChoices(hostId, kind, items);
+}
+
+function markChoices(hostId, kind, items) {
+  const ids = Object.keys(items);
+  const chosen = store.getChoice(kind, ids);
+  [...$(hostId).children].forEach((button, i) => {
+    button.setAttribute('aria-pressed', String(ids[i] === chosen));
+  });
+}
+
+function previewBackground(ctx, background) {
+  const k = 0.8;
+  ctx.scale(k, k);
+  const size = [TILE_W / k, TILE_H / k];
+  background.under?.(ctx, ...size, 0);
+  background.still(ctx, ...size);
+  background.over?.(ctx, ...size, 1);
+}
+
+function previewTurret(ctx, turret) {
+  const angle = -0.25;
+  ctx.fillStyle = '#fff3bf';
+  ctx.fillRect(-TILE_W / 2, -TILE_H / 2, TILE_W, TILE_H);
+  ctx.scale(1.3, 1.3);
+  ctx.translate(-34, 0);
+  turret.draw(ctx, angle, 0, 0);
+  ctx.translate(112, -29);
+  turret.shot(ctx, angle, 0);
+}
+
 function drawHero() {
   const ctx = $('hero').getContext('2d');
   ctx.translate(160, 170);
@@ -223,6 +290,8 @@ attachInput(stage, (cssX, cssY) => {
 // 別の指が画面に触れていると click は届かないので、押した瞬間にも反応する。click はキーボード用
 attachInput($('pause'), pause);
 $('pause').addEventListener('click', pause);
+$('open-settings').addEventListener('click', () => show('settings'));
+$('close-settings').addEventListener('click', toTitle);
 $('resume').addEventListener('click', resume);
 $('quit').addEventListener('click', toTitle);
 $('retry').addEventListener('click', () => startGame(game.difficulty.id));
@@ -236,6 +305,7 @@ for (const button of document.querySelectorAll('[data-sound]')) {
 window.addEventListener('keydown', e => {
   if (e.key !== 'Escape' || e.repeat) return;
   if (screen === 'playing') pause();
+  else if (screen === 'settings') toTitle();
   else resume();
 });
 document.addEventListener('visibilitychange', () => {
@@ -246,6 +316,8 @@ window.addEventListener('resize', fitStage);
 
 buildDifficulties();
 applySound();
+buildChoices('backgrounds', 'background', BACKGROUNDS, previewBackground);
+buildChoices('turrets', 'turret', TURRETS, previewTurret);
 drawHero();
 fitStage();
 requestAnimationFrame(frame);

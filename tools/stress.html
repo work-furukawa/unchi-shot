@@ -6,13 +6,20 @@
 <canvas id="c"></canvas>
 <p id="out">計測中…</p>
 <script type="module">
+// 例: stress.html?background=meadow&turret=ufo
 // 敵60体・破片300個・擬音6個を描き続け、1コマの処理時間と、GPUの描画も含めた実際のコマ数を測る
 import { createRenderer } from '../src/renderer.js';
 import { createGame } from '../src/rules.js';
+import { BACKGROUNDS } from '../src/backgrounds.js';
+import { TURRETS } from '../src/turrets.js';
 import { createEffects, applyEvents, updateEffects } from '../src/effects.js';
 
+const params = new URLSearchParams(location.search);
 const canvas = document.getElementById('c');
-const renderer = createRenderer(canvas);
+const renderer = createRenderer(canvas, {
+  background: BACKGROUNDS[params.get('background') ?? 'comic'],
+  turret: TURRETS[params.get('turret') ?? 'classic'],
+});
 const view = renderer.resize(1280, 800);
 const game = createGame({ difficultyId: 'hell', view, rng: Math.random });
 for (let i = 0; i < 60; i++) {
