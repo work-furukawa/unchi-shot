@@ -1,0 +1,210 @@
+:root {
+  --yellow: #ffd400;
+  --red: #ff3b30;
+  --blue: #19b5fe;
+  --ink: #1b1410;
+  --edge: 4px solid var(--ink);
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  background: var(--yellow);
+}
+
+body {
+  color: var(--ink);
+  font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+  font-weight: 900;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+[data-screen="playing"] #stage { cursor: crosshair; }
+
+/* 重ねる画面 */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: 12px;
+  overflow-y: auto;
+  padding:
+    calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right))
+    calc(16px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
+  text-align: center;
+}
+
+.veil { background: rgb(255 212 0 / 0.78); }
+
+h1, h2, p { margin: 0; }
+
+h1, h2, .result-score, #new-record {
+  color: var(--red);
+  -webkit-text-stroke: 10px var(--ink);
+  paint-order: stroke fill;
+}
+
+h1 {
+  font-size: clamp(38px, 11.5vmin, 76px);
+  line-height: 1.2;
+  white-space: nowrap;
+  transform: rotate(-4deg);
+}
+
+h2 {
+  font-size: clamp(40px, 12vmin, 72px);
+  line-height: 1.2;
+  transform: rotate(-4deg);
+}
+
+.brand { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+
+#hero {
+  width: clamp(100px, 24vmin, 180px);
+  height: auto;
+  animation: jiggle 0.9s ease-in-out infinite;
+}
+
+@keyframes jiggle {
+  0%, 100% { transform: rotate(-4deg) scale(1.04, 0.96); }
+  50% { transform: rotate(4deg) scale(0.96, 1.04); }
+}
+
+.hint { font-size: 16px; line-height: 1.5; }
+
+/* ボタン */
+.btn {
+  min-width: 220px;
+  min-height: 48px;
+  padding: 8px 20px;
+  border: var(--edge);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 5px 0 var(--ink);
+  font: inherit;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink); }
+.btn:focus-visible { outline: 4px solid var(--blue); outline-offset: 3px; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn.primary { background: var(--blue); }
+
+.btn.small {
+  min-width: 48px;
+  padding: 4px 12px;
+  font-size: 15px;
+}
+
+.sound {
+  position: absolute;
+  top: calc(12px + env(safe-area-inset-top));
+  right: calc(12px + env(safe-area-inset-right));
+}
+
+.difficulties {
+  display: grid;
+  gap: 11px;
+  width: min(100%, 340px);
+}
+
+.difficulties .btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.difficulties small { font-size: 14px; white-space: nowrap; }
+[data-difficulty="easy"] { background: #b6f09c; }
+[data-difficulty="normal"] { background: #9fe3ff; }
+[data-difficulty="hard"] { background: #ffc27a; }
+[data-difficulty="super"] { background: #ff9d94; }
+[data-difficulty="hell"] { background: var(--ink); color: var(--yellow); }
+
+/* プレイ中の表示。ボタン以外はタップを砲台へ通す */
+#hud {
+  position: fixed;
+  top: calc(10px + env(safe-area-inset-top));
+  left: calc(16px + env(safe-area-inset-left));
+  right: calc(12px + env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+}
+
+#pause { pointer-events: auto; }
+
+#score {
+  margin-right: auto;
+  color: #fff;
+  font-size: 38px;
+  line-height: 1;
+  -webkit-text-stroke: 8px var(--ink);
+  paint-order: stroke fill;
+}
+
+#lives {
+  color: var(--red);
+  font-size: 30px;
+  letter-spacing: 3px;
+  -webkit-text-stroke: 6px var(--ink);
+  paint-order: stroke fill;
+}
+
+#lives .lost { color: #8d7a55; }
+
+.result-score { font-size: 36px; color: #fff; }
+#result-score { font-size: 80px; line-height: 1.1; }
+#new-record { font-size: 34px; color: var(--yellow); animation: jiggle 0.5s ease-in-out infinite; }
+.result-best { margin-bottom: 8px; font-size: 19px; }
+
+/* スマホの横持ちなど、高さがないとき */
+@media (max-height: 480px) {
+  .screen { gap: 8px; }
+  #title-screen { flex-direction: row; gap: 28px; }
+  #title-screen h1 { font-size: 38px; }
+  #hero { width: 96px; }
+  .hint { font-size: 14px; }
+  .difficulties { grid-template-columns: 1fr 1fr; width: 392px; }
+  .difficulties .btn { padding: 6px 12px; font-size: 17px; }
+  h2 { font-size: 38px; }
+  #result-score { font-size: 56px; }
+  #new-record { font-size: 26px; }
+}
+
+@media (max-height: 480px) and (max-width: 640px) {
+  #title-screen { gap: 16px; padding-right: calc(100px + env(safe-area-inset-right)); }
+  #title-screen h1 { font-size: 30px; }
+  .difficulties { grid-template-columns: 1fr; gap: 9px; width: 210px; }
+  .difficulties .btn { min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #hero, #new-record { animation: none; }
+}
