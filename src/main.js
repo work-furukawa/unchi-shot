@@ -10,6 +10,7 @@ import { drawPoop } from './sprites.js';
 import { createAudio } from './audio.js';
 import { attachInput } from './input.js';
 
+const TITLE_LOCK_MS = 400; // 「難易度を選ぶ」「やめる」の2回押しで、下に現れた難易度を選ばないための待ち時間
 const RESULT_LOCK_MS = 800; // 連打の勢いで結果画面のボタンを押さないための待ち時間
 
 const $ = id => document.getElementById(id);
@@ -27,6 +28,7 @@ let sinceStart = 0; // 難易度を選んでからの秒数（カウントダウ
 let acc = 0;
 let last = 0;
 let lockTimer = 0;
+let titleShownAt = -Infinity;
 
 function openLocalStorage() {
   try {
@@ -84,6 +86,7 @@ function toTitle() {
   $('countdown').textContent = '';
   fx = newEffects();
   updateDifficulties();
+  titleShownAt = performance.now();
   show('title');
 }
 
@@ -140,7 +143,9 @@ function buildDifficulties() {
     button.dataset.difficulty = id;
     const best = document.createElement('small');
     button.append(label, best);
-    button.addEventListener('click', () => startGame(id));
+    button.addEventListener('click', () => {
+      if (performance.now() - titleShownAt >= TITLE_LOCK_MS) startGame(id);
+    });
     $('difficulties').append(button);
   }
   updateDifficulties();
