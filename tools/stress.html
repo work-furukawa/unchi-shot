@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<meta charset="utf-8">
+<title>計測中</title>
+<style>body{margin:0;font:16px sans-serif}canvas{display:block;width:1280px;height:800px}</style>
+<canvas id="c"></canvas>
+<p id="out">計測中…</p>
+<script type="module">
+// 敵60体・破片300個・擬音6個を描き続け、1コマの処理時間と、GPUの描画も含めた実際のコマ数を測る
+import { createRenderer } from '../src/renderer.js';
+import { createGame } from '../src/rules.js';
+import { createEffects, applyEvents, updateEffects } from '../src/effects.js';
+
+const canvas = document.getElementById('c');
+const renderer = createRenderer(canvas);
+const view = renderer.resize(1280, 800);
+const game = createGame({ difficultyId: 'hell', view, rng: Math.random });
+for (let i = 0; i < 60; i++) {
+  const a = i * 2.4, d = 80 + i * 3.5, type = (i % 3) + 1;
+  game.foes.push({ id: i + 1, type, hp: type, x: Math.cos(a) * d * 1.4, y: Math.sin(a) * d * 0.75, bornAt: 0 });
+}
+for (let i = 0; i < 6; i++) game.bullets.push({ x: 60 + i * 30, y: -40 * i, angle: -0.8 });
+const fx = createEffects({ rng: Math.random, reducedMotion: false });
+let frames = 0, total = 0, begin = 0;
+function loop(ms) {
+  applyEvents(fx, Array.from({ length: 14 }, () => ({
+    type: 'kill', x: (Math.random() - 0.5) * 500, y: (Math.random() - 0.5) * 300, foeType: 2, points: 2,
+  })));
+  const start = performance.now();
+  begin ||= start;
+  updateEffects(fx, 1 / 60);
+  renderer.draw(game, fx, ms / 1000, { reducedMotion: false });
+  total += performance.now() - start;
+  if (++frames < 300) return requestAnimationFrame(loop);
+  const text = `平均 ${(total / frames).toFixed(2)} ms / 毎秒${(frames * 1000 / (performance.now() - begin)).toFixed(0)}コマ（破片${fx.bits.length} 擬音${fx.words.length} 敵${game.foes.length}）`;
+  document.title = text;
+  document.getElementById('out').textContent = text;
+}
+requestAnimationFrame(loop);
+</script>
+</html>
