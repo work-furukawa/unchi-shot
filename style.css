@@ -121,6 +121,7 @@ h2 {
 
 .sound {
   position: absolute;
+  z-index: 1;
   top: calc(12px + env(safe-area-inset-top));
   right: calc(12px + env(safe-area-inset-right));
 }
@@ -183,6 +184,15 @@ h2 {
 #result-score { font-size: 80px; line-height: 1.1; }
 #new-record { font-size: 34px; color: var(--yellow); animation: jiggle 0.5s ease-in-out infinite; }
 .result-best { margin-bottom: 8px; font-size: 19px; }
+
+/* 小さなスマホの縦持ち。右上の音ボタンと題名が重ならないようにする */
+@media (max-height: 680px) and (orientation: portrait) {
+  #title-screen { padding-top: calc(68px + env(safe-area-inset-top)); }
+  #hero { width: 76px; }
+  .hint { font-size: 15px; }
+  .difficulties { gap: 9px; }
+  .difficulties .btn { min-height: 44px; padding-block: 4px; }
+}
 
 /* スマホの横持ちなど、高さがないとき */
 @media (max-height: 480px) {

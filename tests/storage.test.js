@@ -30,3 +30,13 @@ test('音は初期オンで、設定が残る', () => {
   const b = fake(); assert.equal(createStore(b).getSound(), true);
   createStore(b).setSound(false); assert.equal(createStore(b).getSound(), false);
 });
+test('別のタブが出した、より高い記録を上書きしない', () => {
+  const shared = fake();
+  const a = createStore(shared);
+  const b = createStore(shared);
+  a.submit('easy', 10);
+  b.submit('easy', 100);
+  assert.equal(a.submit('easy', 20), false);
+  assert.equal(a.getBest('easy'), 100);
+  assert.equal(createStore(shared).getBest('easy'), 100);
+});

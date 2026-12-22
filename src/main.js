@@ -62,7 +62,9 @@ function startGame(difficultyId) {
 }
 
 function pause() {
-  if (screen === 'playing') show('paused');
+  if (screen !== 'playing') return;
+  fx.shake = 0; // 停止中は演出が進まないため、残すと揺れ続ける
+  show('paused');
 }
 
 function resume() {
@@ -191,6 +193,8 @@ attachInput(stage, (cssX, cssY) => {
   const { x, y } = toWorld(view, cssX, cssY);
   handle(fire(game, x, y));
 });
+// 別の指が画面に触れていると click は届かないので、押した瞬間にも反応する。click はキーボード用
+attachInput($('pause'), pause);
 $('pause').addEventListener('click', pause);
 $('resume').addEventListener('click', resume);
 $('quit').addEventListener('click', toTitle);
