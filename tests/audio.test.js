@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createAudio } from '../src/audio.js';
 
-const NAMES = ['shot', 'hit', 'kill', 'damage', 'gameover', 'record'];
+const NAMES = ['shot', 'hit', 'kill', 'damage', 'gameover', 'record', 'count', 'start'];
 
 test('音声に対応しない環境でも例外を出さない', () => {
   const a = createAudio(undefined);

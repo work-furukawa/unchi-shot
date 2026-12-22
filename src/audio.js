@@ -98,6 +98,8 @@ export function createAudio(AudioContextClass) {
 
   const SOUNDS = {
     shot: () => tone('sine', 500, 180, 0.08, 0.4),
+    count: () => tone('square', 440, 440, 0.1, 0.2),
+    start: () => fart(190, 130, 0.35, 1.3),
     hit: () => hiss('bandpass', 1400, 0.05, 1.5),
     kill() {
       const v = vary();

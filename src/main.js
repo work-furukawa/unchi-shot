@@ -2,6 +2,7 @@ import { DIFFICULTIES, LIVES } from './config.js';
 import { toWorld } from './view.js';
 import { createGame, step, fire, resize } from './rules.js';
 import { takeSteps } from './loop.js';
+import { countdownText, isCounting } from './countdown.js';
 import { createStore } from './storage.js';
 import { createEffects, applyEvents, updateEffects } from './effects.js';
 import { createRenderer } from './renderer.js';
@@ -22,6 +23,7 @@ let view = null;
 let game = null;
 let fx = newEffects();
 let screen = 'title';
+let sinceStart = 0; // 難易度を選んでからの秒数（カウントダウン用）
 let acc = 0;
 let last = 0;
 let lockTimer = 0;
@@ -48,6 +50,7 @@ function show(next) {
   $('result-screen').hidden = next !== 'result';
   $('hud').hidden = next === 'title' || next === 'result';
   $('pause').hidden = next !== 'playing';
+  $('countdown').hidden = next !== 'playing' || !$('countdown').textContent;
   // 隠れたボタンにフォーカスが残ると、プレイ中のSpaceやEnterで押されてしまう
   if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
 }
@@ -57,8 +60,10 @@ function startGame(difficultyId) {
   game = createGame({ difficultyId, view, rng: Math.random });
   fx = newEffects();
   acc = 0;
+  sinceStart = 0;
   updateHud();
   show('playing');
+  showCountdown(countdownText(0));
 }
 
 function pause() {
@@ -76,6 +81,7 @@ function resume() {
 
 function toTitle() {
   game = null;
+  $('countdown').textContent = '';
   fx = newEffects();
   updateDifficulties();
   show('title');
@@ -112,6 +118,18 @@ function updateHud() {
     heart.classList.toggle('lost', i >= game.lives);
     return heart;
   }));
+}
+
+function showCountdown(text) {
+  const label = $('countdown');
+  if (label.textContent === text) return;
+  label.textContent = text;
+  label.classList.toggle('start', text === 'Start!');
+  // いったん隠して表示し直し、数字ごとに弾む動きを最初から再生する
+  label.hidden = true;
+  void label.offsetWidth;
+  label.hidden = !text;
+  if (text) audio.play(text === 'Start!' ? 'start' : 'count');
 }
 
 function buildDifficulties() {
@@ -168,6 +186,10 @@ function frame(ms) {
   const dt = Math.min(Math.max(now - last, 0), 0.1);
   last = now;
   if (screen === 'playing') {
+    sinceStart += dt;
+    showCountdown(countdownText(sinceStart));
+  }
+  if (screen === 'playing' && !isCounting(sinceStart)) {
     const next = takeSteps(acc, dt);
     acc = next.acc;
     const events = [];
@@ -188,7 +210,7 @@ function fitStage() {
 // ---- 操作 ----
 
 attachInput(stage, (cssX, cssY) => {
-  if (screen !== 'playing') return;
+  if (screen !== 'playing' || isCounting(sinceStart)) return;
   audio.unlock();
   const { x, y } = toWorld(view, cssX, cssY);
   handle(fire(game, x, y));

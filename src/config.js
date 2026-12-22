@@ -32,5 +32,10 @@ export const MIX_START = [70, 25, 5];
 export const MIX_END = [40, 35, 25];
 export const MIX_SECONDS = 90;
 
+// 開始前のカウントダウン。Start! が出ると同時に始まる
+export const COUNT_FROM = 3;
+export const COUNT_SECONDS = 0.8;
+export const START_SECONDS = 0.7;
+
 export const STEP = 1 / 60;
 export const MAX_FRAME = 0.1;
