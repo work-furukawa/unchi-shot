@@ -91,7 +91,57 @@ h2 {
   50% { transform: rotate(4deg) scale(0.96, 1.04); }
 }
 
-.hint { font-size: 16px; line-height: 1.5; }
+/* どの背景の上でも読めるよう、文字に白い縁を付ける */
+.hint {
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-text-stroke: 5px #fff;
+  paint-order: stroke fill;
+}
+
+/* 設定。一覧だけがスクロールし、下のボタンは常に見える */
+#settings-screen {
+  background: var(--yellow);
+  overflow: hidden;
+  justify-content: center;
+}
+
+#settings-screen h2 { font-size: 36px; }
+h3 { margin: 0 0 6px; font-size: 17px; text-align: left; }
+
+.choices {
+  display: grid;
+  gap: 14px;
+  width: min(100%, 420px);
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 6px 8px;
+}
+
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.tile {
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: var(--edge);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 4px 0 var(--ink);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.tile canvas { display: block; width: 100%; height: auto; }
+.tile span { display: block; padding: 5px 2px; white-space: nowrap; }
+.tile[aria-pressed="true"] { background: var(--blue); }
+.tile[aria-pressed="true"] span::before { content: "✓ "; }
+.tile:focus-visible { outline: 4px solid var(--red); outline-offset: 1px; }
+
+.settings-actions { display: flex; gap: 10px; width: min(100%, 420px); flex: none; }
+.settings-actions .btn { flex: 1; min-width: 0; }
 
 #countdown {
   position: fixed;
@@ -140,7 +190,7 @@ h2 {
   font-size: 15px;
 }
 
-.sound {
+.corner {
   position: absolute;
   z-index: 1;
   top: calc(12px + env(safe-area-inset-top));
@@ -206,7 +256,7 @@ h2 {
 #new-record { font-size: 34px; color: var(--yellow); animation: jiggle 0.5s ease-in-out infinite; }
 .result-best { margin-bottom: 8px; font-size: 19px; }
 
-/* 小さなスマホの縦持ち。右上の音ボタンと題名が重ならないようにする */
+/* 小さなスマホの縦持ち。右上の設定ボタンと題名が重ならないようにする */
 @media (max-height: 680px) and (orientation: portrait) {
   #title-screen { padding-top: calc(68px + env(safe-area-inset-top)); }
   #hero { width: 76px; }
@@ -222,6 +272,12 @@ h2 {
   #title-screen h1 { font-size: 38px; }
   #hero { width: 96px; }
   .hint { font-size: 14px; }
+  #settings-screen { padding-block: 8px 12px; }
+  #settings-screen h2 { font-size: 26px; }
+  .choices { grid-template-columns: 1fr 1fr; width: min(100%, 720px); }
+  .tiles { gap: 9px; }
+  .tile { font-size: 13px; }
+  .tile span { padding: 2px; }
   .difficulties { grid-template-columns: 1fr 1fr; width: 392px; }
   .difficulties .btn { padding: 6px 12px; font-size: 17px; }
   h2 { font-size: 38px; }

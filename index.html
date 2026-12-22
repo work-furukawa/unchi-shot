@@ -13,14 +13,32 @@
   <canvas id="stage"></canvas>
 
   <main id="title-screen" class="screen">
-    <button class="btn small sound" data-sound type="button"></button>
+    <button id="open-settings" class="btn small corner" type="button">設定</button>
     <div class="brand">
       <h1>うんちシュート</h1>
       <canvas id="hero" width="320" height="320" aria-hidden="true"></canvas>
-      <p class="hint">タップした方向にスッポン発射!<br>3回ぶつかったらおしまい</p>
+      <p class="hint">タップした方向に発射!<br>3回ぶつかったらおしまい</p>
     </div>
     <div id="difficulties" class="difficulties"></div>
   </main>
+
+  <section id="settings-screen" class="screen" hidden>
+    <h2>設定</h2>
+    <div class="choices">
+      <div role="group" aria-labelledby="background-label">
+        <h3 id="background-label">背景</h3>
+        <div id="backgrounds" class="tiles"></div>
+      </div>
+      <div role="group" aria-labelledby="turret-label">
+        <h3 id="turret-label">砲台</h3>
+        <div id="turrets" class="tiles"></div>
+      </div>
+    </div>
+    <div class="settings-actions">
+      <button class="btn" data-sound type="button"></button>
+      <button id="close-settings" class="btn primary" type="button">もどる</button>
+    </div>
+  </section>
 
   <div id="hud" hidden>
     <span id="score" aria-label="得点">0</span>

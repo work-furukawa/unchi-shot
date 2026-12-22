@@ -1,24 +1,25 @@
-// マンガ風の絵。すべて ctx の現在の座標系に描く。
-const TAU = Math.PI * 2;
+// マンガ風の絵の共通部品と、うんち・擬音。すべて ctx の現在の座標系に描く。
+// 背景は backgrounds.js、砲台と弾は turrets.js にある。
+export const TAU = Math.PI * 2;
 export const INK = '#1b1410';
-const LINE = 6.5;
+export const LINE = 6.5;
 const POOP_COLORS = { 1: '#c9722b', 2: '#b85c1e', 3: '#9c4715' };
 const POOP_SHINE = '#f2a65a';
-const RED = '#ff3b30';
-const BLUE = '#19b5fe';
+export const RED = '#ff3b30';
+export const BLUE = '#19b5fe';
 const FONT = '"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif';
 
-function ellipse(ctx, x, y, rx, ry) {
+export function ellipse(ctx, x, y, rx, ry) {
   ctx.beginPath();
   ctx.ellipse(x, y, rx, ry, 0, 0, TAU);
 }
 
-function fillStroke(ctx) {
+export function fillStroke(ctx) {
   ctx.fill();
   ctx.stroke();
 }
 
-function starPath(ctx, r) {
+export function starPath(ctx, r) {
   ctx.beginPath();
   for (let i = 0; i < 10; i++) {
     const q = i % 2 ? r * 0.48 : r;
@@ -102,89 +103,6 @@ function drawFace(ctx) {
   ctx.lineWidth = 0.05;
   ellipse(ctx, 0.08, 0.66, 0.15, 0.2);
   fillStroke(ctx);
-}
-
-export function drawTurret(ctx, angle, kick) {
-  ctx.save();
-  ctx.lineJoin = 'round';
-  ctx.strokeStyle = INK;
-  ctx.lineWidth = LINE;
-  ctx.save();
-  ctx.rotate(angle);
-  ctx.fillStyle = BLUE;
-  ctx.beginPath();
-  ctx.roundRect(5 - kick, -18, 50, 36, 5);
-  fillStroke(ctx);
-  ctx.fillStyle = '#fff';
-  ctx.beginPath();
-  ctx.roundRect(47 - kick, -24, 16, 48, 5);
-  fillStroke(ctx);
-  ctx.restore();
-  ctx.fillStyle = RED;
-  ellipse(ctx, 0, 0, 36, 36);
-  fillStroke(ctx);
-  ctx.fillStyle = '#fff';
-  ctx.lineWidth = 4;
-  starPath(ctx, 20);
-  fillStroke(ctx);
-  ctx.restore();
-}
-
-// スッポン。(x, y) が吸盤の中心
-export function drawPlunger(ctx, x, y, angle) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(angle);
-  ctx.lineJoin = 'round';
-  ctx.strokeStyle = INK;
-  ctx.lineWidth = 4;
-  ctx.fillStyle = '#e8b06a';
-  ctx.beginPath();
-  ctx.roundRect(-42, -4.5, 36, 9, 3);
-  fillStroke(ctx);
-  ctx.fillStyle = RED;
-  ctx.beginPath();
-  ctx.moveTo(-9, -7);
-  ctx.quadraticCurveTo(-1, -16, 11, -16);
-  ctx.lineTo(11, 16);
-  ctx.quadraticCurveTo(-1, 16, -9, 7);
-  ctx.closePath();
-  fillStroke(ctx);
-  ctx.restore();
-}
-
-export function drawRays(ctx, reach, turn) {
-  ctx.fillStyle = '#ffd400';
-  ctx.fillRect(-reach, -reach, reach * 2, reach * 2);
-  ctx.fillStyle = '#ffb800';
-  ctx.beginPath();
-  for (let i = 0; i < 16; i++) {
-    const a = (i * TAU) / 16 + turn;
-    const b = a + TAU / 32;
-    ctx.moveTo(0, 0);
-    ctx.lineTo(Math.cos(a) * reach * 1.1, Math.sin(a) * reach * 1.1);
-    ctx.lineTo(Math.cos(b) * reach * 1.1, Math.sin(b) * reach * 1.1);
-  }
-  ctx.fill();
-}
-
-// 端へ行くほど大きくなる網点
-export function drawDots(ctx, w, h) {
-  const gap = 18;
-  const reach = Math.hypot(w, h) / 2;
-  ctx.fillStyle = 'rgba(255, 90, 40, 0.35)';
-  ctx.beginPath();
-  for (let row = 0; row * gap <= h; row++) {
-    for (let x = (row % 2) * (gap / 2); x <= w; x += gap) {
-      const px = x - w / 2;
-      const py = row * gap - h / 2;
-      const r = (Math.hypot(px, py) / reach - 0.45) * 11;
-      if (r < 0.4) continue;
-      ctx.moveTo(px + r, py);
-      ctx.arc(px, py, r, 0, TAU);
-    }
-  }
-  ctx.fill();
 }
 
 export function setWordFont(ctx, size) {
