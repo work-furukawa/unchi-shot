@@ -6,9 +6,9 @@
 
 https://work-furukawa.github.io/unchi-shot/
 
-| 💻 PC | 📱 スマホ |
+| <img src="img/icon-pc.svg" width="72" alt=""> | <img src="img/icon-phone.svg" width="72" alt=""> |
 |:---:|:---:|
-| クリックで発射 | タップで発射 |
+| PC | スマホ |
 
 インストールも登録も不要で、ブラウザで開くだけで遊べます。
 
