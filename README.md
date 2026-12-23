@@ -1,6 +1,16 @@
 # うんちシュート
 
-八方から迫るうんちを、中央の砲台からスッポンで撃ちまくる暇つぶしWebゲームです。PCでもスマホでも、1回1〜3分で遊べます。
+八方から迫るうんちを、中央の砲台からスッポンで撃ちまくる暇つぶしWebゲームです。1回1〜3分で遊べます。
+
+### ▶ [今すぐ遊ぶ](https://work-furukawa.github.io/unchi-shot/)
+
+https://work-furukawa.github.io/unchi-shot/
+
+| <img src="img/icon-pc.svg" width="72" alt=""> | <img src="img/icon-phone.svg" width="72" alt=""> |
+|:---:|:---:|
+| PC | スマホ |
+
+インストールも登録も不要で、ブラウザで開くだけで遊べます。
 
 ## 遊び方
 
